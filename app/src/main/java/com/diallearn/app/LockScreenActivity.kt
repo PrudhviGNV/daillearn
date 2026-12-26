@@ -380,11 +380,9 @@ class LockScreenActivity : AppCompatActivity() {
             "శభాష్!"
         }
         binding.tvCelebrateSubtitle.text = if (prefs.voiceMode == PrefsManager.VOICE_ENGLISH) {
-            "${formatNumber(currentCard.number)}
-${currentCard.labelEn}'s Number"
+            "${formatNumber(currentCard.number)}\n${currentCard.labelEn}'s Number"
         } else {
-            "${formatNumber(currentCard.number)}
-ఇది ${currentCard.labelTe} ఫోన్ నంబర్!"
+            "${formatNumber(currentCard.number)}\nఇది ${currentCard.labelTe} ఫోన్ నంబర్!"
         }
 
         binding.celebrationOverlay.alpha = 0f
