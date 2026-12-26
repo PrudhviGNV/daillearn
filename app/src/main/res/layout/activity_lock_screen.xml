@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_cream">
+
+    <LinearLayout
+        android:id="@+id/lockMainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="16dp">
+
+        <!-- Top Header Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvCardEmoji"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_digit_active"
+                android:gravity="center"
+                android:text="👨"
+                android:textSize="26sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvCardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="నాన్న (Dad)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCardMeaning"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="నాన్న ఫోన్ నంబర్ కొట్టు!"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Subtle Parent Emergency Bypass (Long-press 3 sec) -->
+            <TextView
+                android:id="@+id/btnParentLongPress"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:alpha="0.32"
+                android:gravity="center"
+                android:text="⚙"
+                android:textColor="@color/text_secondary"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Dynamic Visible Digit Boxes Container -->
+        <LinearLayout
+            android:id="@+id/digitRowsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:orientation="vertical" />
+
+        <!-- Status / Hint Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvFeedback"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="నంబర్ కొట్టు"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnHint"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_digit_active"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="💡 హెల్ప్"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Oversized Tactile 3x4 Keypad -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!-- Row 1: 1 2 3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="10dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/key1" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="1" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/key2" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="2" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/key3" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="3" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Row 2: 4 5 6 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="10dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/key4" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="4" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/key5" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="5" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/key6" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="6" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Row 3: 7 8 9 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginBottom="10dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/key7" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="7" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/key8" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="8" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/key9" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="9" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Row 4: Speak  0  Backspace -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/keySpeak" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_action"
+                    android:gravity="center" android:text="🔊" android:textSize="28sp" />
+
+                <TextView android:id="@+id/key0" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                    android:layout_weight="1" android:background="@drawable/bg_key_normal"
+                    android:gravity="center" android:text="0" android:textColor="@color/text_primary"
+                    android:textSize="32sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/keyBack" style="@style/Widget.AppCompat.TextView"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:background="@drawable/bg_key_action"
+                    android:gravity="center" android:text="⌫" android:textColor="@color/text_primary"
+                    android:textSize="28sp" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Celebration Overlay -->
+    <LinearLayout
+        android:id="@+id/celebrationOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F5DCFCE7"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvCelebrateEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🌟🎉🌟"
+            android:textSize="54sp" />
+
+        <TextView
+            android:id="@+id/tvCelebrateTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="శభాష్!"
+            android:textColor="@color/success_green"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCelebrateSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="ఇది నాన్న ఫోన్ నంబర్!"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
